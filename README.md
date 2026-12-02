@@ -68,12 +68,3 @@ Open `http://localhost:5173` in your browser. To create a production build:
 ```bash
 npm run build
 ```
-
----
-
-## 📚 Design Notes & Credits
-
-Built with the [`world-taste`](https://github.com/StarKnightt/world-taste) workflow (reference study → observations → system-by-system build → real-browser visual checks):
-
-- Reference observations: [refs/OBSERVATIONS.md](refs/OBSERVATIONS.md)
-- Wikimedia Commons reference photo credits (used strictly for light, color, and composition studies — never shipped in the build): [refs/CREDITS.md](refs/CREDITS.md)
