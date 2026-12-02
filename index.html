@@ -18,15 +18,32 @@
       </div>
     </div>
 
+    <div id="mist-fade" class="mist-fade"></div>
+
     <div id="hud" class="hud">
-      <div class="hud-row">
-        <button class="pill active" data-cam="hero">1 Hero</button>
-        <button class="pill" data-cam="wide">2 Wide</button>
-        <button class="pill" data-cam="ground">3 Ground</button>
-        <button class="pill" data-cam="away">4 Away</button>
-        <button class="pill" data-cam="motion">5 Motion</button>
-        <button class="pill" id="btn-tour">C Tour</button>
-        <button class="pill" id="btn-audio">M Sound</button>
+      <div id="town-hud" class="hud-group">
+        <div class="hud-row">
+          <button class="pill active" data-cam="hero">1 Hero</button>
+          <button class="pill" data-cam="wide">2 Wide</button>
+          <button class="pill" data-cam="ground">3 Ground</button>
+          <button class="pill" data-cam="away">4 Away</button>
+          <button class="pill" data-cam="motion">5 Motion</button>
+          <button class="pill" id="btn-tour">C Tour</button>
+          <button class="pill" id="btn-audio">M Sound</button>
+        </div>
+        <div class="hud-row hud-train-row">
+          <button class="pill pill-accent" id="btn-depart">🚂 Journey Out (Infinite)</button>
+          <button class="pill pill-warm" id="btn-arrive">🏘️ Journey to Town</button>
+        </div>
+      </div>
+
+      <div id="ride-hud" class="hud-group hidden">
+        <div class="hud-row">
+          <span class="pill pill-status" id="ride-status">Infinite Winter Ride</span>
+          <button class="pill" id="btn-train-cam">🎥 View: Side</button>
+          <button class="pill" id="btn-ride-audio">M Sound</button>
+          <button class="pill pill-cancel" id="btn-cancel-ride">✕ Cancel &amp; Return to Town</button>
+        </div>
       </div>
     </div>
 

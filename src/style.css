@@ -88,14 +88,22 @@ canvas {
   pointer-events: auto;
 }
 
-.hud.hidden {
+.hud.hidden,
+.hud-group.hidden {
   display: none;
+}
+
+.hud-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .hud-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  align-items: center;
 }
 
 .pill {
@@ -122,4 +130,60 @@ canvas {
   background: #486488;
   color: #fffaf2;
   border-color: #dce7f5;
+}
+
+.pill-accent {
+  background: #3b6355;
+  color: #fffaf2;
+  border-color: #d6e8e0;
+}
+
+.pill-accent:hover {
+  background: #477666;
+}
+
+.pill-warm {
+  background: #9e473f;
+  color: #fffaf2;
+  border-color: #f4dcd5;
+}
+
+.pill-warm:hover {
+  background: #b5544b;
+}
+
+.pill-cancel {
+  background: #9e3d36;
+  color: #fffaf2;
+  border-color: #f6dad6;
+}
+
+.pill-cancel:hover {
+  background: #b84a42;
+}
+
+.pill-status {
+  cursor: default;
+  background: rgba(47, 58, 74, 0.85);
+  color: #f5efe6;
+  border-color: rgba(255, 250, 242, 0.45);
+}
+
+.pill-status:hover {
+  transform: none;
+  background: rgba(47, 58, 74, 0.85);
+}
+
+.mist-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, #f8f3eb 0%, #dfe7f2 100%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.mist-fade.active {
+  opacity: 1;
 }

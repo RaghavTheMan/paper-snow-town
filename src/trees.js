@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { heightAt, laneDistAt } from './terrain.js';
+import { heightAt, laneDistAt, TRACK_X } from './terrain.js';
 import { makePaperMaterial } from './paperMaterials.js';
 
 /**
@@ -46,12 +46,12 @@ export function makeTrees(scene) {
     { x: 8.5, z: -21.0, s: 1.7, g: 2 },
     { x: 13.5, z: -18.5, s: 2.05, g: 1 },
 
-    // East side & behind the frozen pond
+    // East side & behind the frozen pond (kept clear of railway corridor at TRACK_X = 25.2)
     { x: 11.5, z: -9.5, s: 1.35, g: 2 },
     { x: 15.2, z: -6.0, s: 1.65, g: 0 },
-    { x: 21.8, z: -1.5, s: 1.85, g: 1 },
-    { x: 23.0, z: 5.5, s: 1.55, g: 2 },
-    { x: 21.5, z: 11.5, s: 1.4, g: 0 },
+    { x: 20.6, z: -8.5, s: 1.65, g: 1 },
+    { x: 29.8, z: 5.5, s: 1.55, g: 2 },
+    { x: 29.4, z: 12.0, s: 1.4, g: 0 },
     { x: 17.5, z: 14.5, s: 1.15, g: 1 },
 
     // Small saplings near cottages/bridge for crisp scale contrast
@@ -73,9 +73,10 @@ export function makeTrees(scene) {
     const x = Math.cos(ang) * rad;
     const z = Math.sin(ang) * rad - 4;
 
-    // Keep clear of the foreground lane view corridor & pond
+    // Keep clear of the foreground lane view corridor, pond, and railway track corridor
     if (z > 14 && Math.abs(x) < 9) continue;
     if (laneDistAt(x, z) < 6.5) continue;
+    if (Math.abs(x - TRACK_X) < 4.2) continue;
     if (Math.hypot((x - 13.5) / 8.5, (z - 5.5) / 6.8) < 1.1) continue;
 
     treePlacements.push({

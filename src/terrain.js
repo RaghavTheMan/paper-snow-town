@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { makePaperMaterial } from './paperMaterials.js';
 
 export const WATER_Y = -0.55;
+export const TRACK_X = 25.2;
+export const TRACK_Y = 0.28;
 
 const hash = (x, y) => {
   const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
@@ -82,6 +84,13 @@ export function heightAt(x, z) {
   if (pondR < 1.35) {
     const basin = 1 - THREE.MathUtils.smoothstep(pondR, 0.32, 1.32);
     h = THREE.MathUtils.lerp(h, WATER_Y - 0.85, basin);
+  }
+
+  // Level a crisp railway bed shelf along TRACK_X (25.2) from south edge into the north tunnel (-46..48)
+  const td = Math.abs(x - TRACK_X);
+  if (td < 5.2 && z > -52 && z < 52) {
+    const shelfMask = 1 - THREE.MathUtils.smoothstep(td, 1.6, 5.2);
+    h = THREE.MathUtils.lerp(h, TRACK_Y - 0.12, shelfMask);
   }
 
   return h;
