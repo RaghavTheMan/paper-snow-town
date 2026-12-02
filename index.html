@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paper Snow Town — Morning After the First Snow</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <div id="loader" class="loader">
+      <div class="loader-card">
+        <div class="loader-title">Paper Snow Town</div>
+        <div class="loader-sub">Folding cardstock &amp; fresh snow...</div>
+        <div class="loader-bar"><div class="loader-fill"></div></div>
+      </div>
+    </div>
+
+    <div id="hud" class="hud">
+      <div class="hud-row">
+        <button class="pill active" data-cam="hero">1 Hero</button>
+        <button class="pill" data-cam="wide">2 Wide</button>
+        <button class="pill" data-cam="ground">3 Ground</button>
+        <button class="pill" data-cam="away">4 Away</button>
+        <button class="pill" data-cam="motion">5 Motion</button>
+        <button class="pill" id="btn-tour">C Tour</button>
+        <button class="pill" id="btn-audio">M Sound</button>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

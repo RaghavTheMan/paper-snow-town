@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.world-check/
+refs/**/*.jpg
+refs/**/*.jpeg
+refs/**/*.png
+refs/**/*.webp
+refs/*.jpg
+refs/*.jpeg
+refs/*.png
+refs/*.webp

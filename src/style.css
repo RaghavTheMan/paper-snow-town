@@ -1,0 +1,125 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #dce4f0;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #b7cdf0 0%, #dfe6f0 55%, #f6dfd0 100%);
+  transition: opacity 0.65s ease, visibility 0.65s ease;
+}
+
+.loader.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-card {
+  background: #f5efe6;
+  color: #364152;
+  padding: 22px 30px;
+  border-radius: 6px;
+  border: 2px solid #fffaf2;
+  box-shadow: 0 12px 28px rgba(48, 67, 97, 0.18);
+  text-align: center;
+  min-width: 260px;
+}
+
+.loader-title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.loader-sub {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #607087;
+}
+
+.loader-bar {
+  margin-top: 14px;
+  height: 5px;
+  border-radius: 3px;
+  background: #d8e1ee;
+  overflow: hidden;
+}
+
+.loader-fill {
+  height: 100%;
+  width: 70%;
+  background: linear-gradient(90deg, #7d9cc7, #e5a86b);
+  border-radius: 3px;
+}
+
+.hud {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.hud.hidden {
+  display: none;
+}
+
+.hud-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pill {
+  appearance: none;
+  border: 1.5px solid rgba(255, 250, 242, 0.9);
+  background: rgba(245, 239, 230, 0.88);
+  color: #2f3a4a;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(45, 65, 95, 0.18);
+  transition: transform 0.12s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.pill:hover {
+  transform: translateY(-1px);
+  background: #fffaf2;
+}
+
+.pill.active {
+  background: #486488;
+  color: #fffaf2;
+  border-color: #dce7f5;
+}
